@@ -1,0 +1,478 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Royal Bites restaurant - delicious food and memorable dining experiences.">
+<title>Royal Bites | Exceptional Dining</title>
+
+<style>
+:root {
+  --green:#142b25;
+  --green2:#244b38;
+  --gold:#e5c58a;
+  --cream:#faf8f1;
+  --white:#ffffff;
+  --muted:#777d73;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Arial,sans-serif;background:var(--cream);color:var(--green)}
+a{text-decoration:none;color:inherit}
+button,input,textarea{font:inherit}
+.container{width:88%;max-width:1150px;margin:auto}
+
+/* NAVIGATION */
+header{
+ background:var(--green);
+ color:white;
+ position:sticky;
+ top:0;
+ z-index:10;
+}
+.nav{
+ min-height:76px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+}
+.logo{font: bold 29px Georgia,serif;color:var(--gold)}
+nav{display:flex;gap:27px}
+nav a{font-size:14px;color:#eee}
+nav a:hover{color:var(--gold)}
+.menu-toggle{
+ display:none;background:none;color:white;
+ border:0;font-size:27px;
+}
+
+/* HERO */
+.hero{
+ min-height:570px;
+ display:flex;
+ align-items:center;
+ background:
+ linear-gradient(90deg,rgba(12,35,25,.93),rgba(12,35,25,.35)),
+ url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1600') center/cover;
+ color:white;
+}
+.hero-content{max-width:650px;padding:100px 0}
+.eyebrow{color:var(--gold);letter-spacing:4px;font-size:12px}
+.hero h1{
+ font: bold clamp(43px,7vw,76px)/1.1 Georgia,serif;
+ margin:22px 0;
+}
+.hero p{line-height:1.8;color:#eee;max-width:470px}
+.btn{
+ display:inline-block;
+ background:var(--gold);
+ color:var(--green);
+ padding:15px 24px;
+ border-radius:5px;
+ font-weight:bold;
+ margin-top:25px;
+ transition:.2s;
+}
+.btn:hover{transform:translateY(-3px)}
+
+/* GENERAL SECTIONS */
+section{padding:85px 0}
+.section-heading{text-align:center;margin-bottom:42px}
+.section-heading small{color:#9b7840;letter-spacing:3px}
+.section-heading h2{
+ font: bold clamp(30px,5vw,43px) Georgia,serif;
+ margin-top:12px;
+}
+.section-heading p{color:var(--muted);margin-top:12px;line-height:1.7}
+
+/* MENU */
+.food-grid{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:25px;
+}
+.food-card{
+ background:white;
+ border-radius:12px;
+ overflow:hidden;
+ box-shadow:0 7px 25px #142b2510;
+}
+.food-card img{
+ width:100%;
+ height:220px;
+ object-fit:cover;
+}
+.food-info{padding:22px}
+.food-info h3{font: bold 22px Georgia,serif}
+.food-info p{color:var(--muted);font-size:14px;line-height:1.7;margin:12px 0}
+.price{font-weight:bold;font-size:19px;color:#9b7840}
+.order-btn{
+ display:block;
+ text-align:center;
+ background:var(--green);
+ color:white;
+ padding:13px;
+ border-radius:5px;
+ margin-top:18px;
+ font-size:14px;
+}
+
+/* ABOUT */
+.about{background:#eaeadd}
+.about-grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:50px;
+ align-items:center;
+}
+.about img{
+ width:100%;height:350px;
+ object-fit:cover;border-radius:12px;
+}
+.about h2{font: bold 39px Georgia,serif;margin-bottom:20px}
+.about p{line-height:1.9;color:#566357}
+
+/* FEATURES */
+.features{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:20px;
+}
+.feature{
+ background:white;
+ padding:28px;
+ border-radius:10px;
+ text-align:center;
+}
+.feature span{font-size:34px}
+.feature h3{margin:15px 0 10px}
+.feature p{color:var(--muted);line-height:1.6;font-size:14px}
+
+/* REVIEWS */
+.reviews{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:20px;
+}
+.review{
+ padding:28px;
+ background:white;
+ border-radius:10px;
+ line-height:1.8;
+}
+.stars{color:#c69b4e;margin-bottom:12px}
+.review small{color:var(--muted)}
+
+/* CONTACT FORM */
+.contact-area{background:#eaeadd}
+.contact-grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:45px;
+ align-items:start;
+}
+.contact-copy h2{font: bold 39px Georgia,serif;margin-bottom:18px}
+.contact-copy p{line-height:1.8;color:#566357}
+.contact-copy .detail{margin-top:24px;line-height:2}
+.contact-form{
+ background:white;padding:28px;border-radius:12px;
+ box-shadow:0 7px 25px #142b2510;
+}
+.contact-form label{display:block;font-size:13px;font-weight:bold;margin:15px 0 8px}
+.contact-form input,.contact-form textarea{
+ width:100%;padding:14px;
+ border:1px solid #deded4;
+ border-radius:5px;
+ outline:none;
+ background:#fcfcfa;
+}
+.contact-form input:focus,.contact-form textarea:focus{border-color:#9b7840}
+.contact-form textarea{resize:vertical;min-height:120px}
+.send-btn{
+ width:100%;padding:15px;margin-top:18px;
+ background:var(--green);color:white;
+ border:0;border-radius:5px;font-weight:bold;
+ cursor:pointer;
+}
+#form-status{font-size:13px;margin-top:12px;line-height:1.6}
+
+/* FOOTER */
+footer{background:var(--green);color:white;padding:35px 0;text-align:center}
+footer .logo{margin-bottom:12px}
+footer p{font-size:13px;color:#d5ded5;line-height:1.8}
+.whatsapp{
+ position:fixed;bottom:22px;right:20px;
+ background:#168b50;color:white;
+ padding:15px 18px;border-radius:50px;
+ font-weight:bold;z-index:20;
+ box-shadow:0 5px 20px #0003;
+}
+
+/* MOBILE */
+@media(max-width:750px){
+ .container{width:90%}
+ .nav{min-height:70px}
+ .menu-toggle{display:block}
+ nav{
+  display:none;position:absolute;
+  top:70px;left:0;width:100%;
+  background:var(--green);
+  padding:22px;
+  flex-direction:column;gap:20px;
+ }
+ nav.open{display:flex}
+ .hero{min-height:490px}
+ .hero-content{padding:75px 0}
+ .food-grid{grid-template-columns:1fr}
+ .about-grid,.contact-grid{grid-template-columns:1fr;gap:30px}
+ .about img{height:250px}
+ .features{grid-template-columns:1fr}
+ .reviews{grid-template-columns:1fr}
+ section{padding:65px 0}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="container nav">
+<a href="#home" class="logo">Royal Bites.</a>
+
+<button class="menu-toggle" id="menuToggle"
+aria-label="Toggle navigation" aria-expanded="false">☰</button>
+
+<nav id="navigation">
+<a href="#home">Home</a>
+<a href="#menu">Our Menu</a>
+<a href="#about">About Us</a>
+<a href="#reviews">Reviews</a>
+<a href="#contact">Contact</a>
+</nav>
+</div>
+</header>
+
+<main>
+
+<!-- HERO -->
+<section class="hero" id="home">
+<div class="container hero-content">
+<span class="eyebrow">WELCOME TO ROYAL BITES</span>
+<h1>Where Every Meal Becomes A Memory.</h1>
+<p>Discover exceptional flavours, beautifully prepared dishes and an unforgettable dining experience.</p>
+<a href="#menu" class="btn">Explore Our Menu →</a>
+</div>
+</section>
+
+<!-- MENU -->
+<section id="menu">
+<div class="container">
+<div class="section-heading">
+<small>MADE WITH PASSION</small>
+<h2>Our Signature Menu</h2>
+<p>A selection of favourites prepared for your enjoyment.</p>
+</div>
+
+<div class="food-grid">
+
+<article class="food-card">
+<img src="https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=800" alt="Jollof rice">
+<div class="food-info">
+<h3>Special Jollof Rice</h3>
+<p>Richly seasoned rice with a delicious smoky flavour.</p>
+<span class="price">₦3,500</span>
+<a class="order-btn" href="https://wa.me/2348000000000?text=I%20want%20to%20order%20Jollof%20Rice">Order This Meal</a>
+</div>
+</article>
+
+<article class="food-card">
+<img src="https://images.unsplash.com/photo-1532550907401-a500c9a57435?w=800" alt="Grilled chicken">
+<div class="food-info">
+<h3>Grilled Chicken</h3>
+<p>Seasoned chicken grilled to deliver a memorable taste.</p>
+<span class="price">₦5,000</span>
+<a class="order-btn" href="https://wa.me/2348000000000?text=I%20want%20to%20order%20Grilled%20Chicken">Order This Meal</a>
+</div>
+</article>
+
+<article class="food-card">
+<img src="https://images.unsplash.com/photo-1546173159-315724a31696?w=800" alt="Fresh fruit drink">
+<div class="food-info">
+<h3>Fresh Fruit Drinks</h3>
+<p>Refreshing fruit blends made for every occasion.</p>
+<span class="price">₦2,000</span>
+<a class="order-btn" href="https://wa.me/2348000000000?text=I%20want%20to%20order%20Fruit%20Drink">Order This Drink</a>
+</div>
+</article>
+
+</div>
+</div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+<div class="container about-grid">
+<img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=900" alt="Restaurant dining interior">
+<div>
+<span class="eyebrow">OUR STORY</span>
+<h2>More Than Just A Meal.</h2>
+<p>At Royal Bites, we believe great food brings people together. Our passion is creating memorable dining experiences through flavour, hospitality and attention to detail.</p>
+<a href="#contact" class="btn">Get In Touch</a>
+</div>
+</div>
+</section>
+
+<!-- FEATURES -->
+<section>
+<div class="container">
+<div class="section-heading">
+<small>THE ROYAL EXPERIENCE</small>
+<h2>Why Choose Us?</h2>
+</div>
+
+<div class="features">
+<div class="feature">
+<span>🍽️</span>
+<h3>Quality Meals</h3>
+<p>Thoughtfully prepared meals with attention to flavour.</p>
+</div>
+<div class="feature">
+<span>✨</span>
+<h3>Great Atmosphere</h3>
+<p>A welcoming experience for every occasion.</p>
+</div>
+<div class="feature">
+<span>❤️</span>
+<h3>Warm Hospitality</h3>
+<p>We care about every customer's experience.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+<div class="container">
+<div class="section-heading">
+<small>HAPPY DINING</small>
+<h2>Customer Experiences</h2>
+</div>
+
+<div class="reviews">
+<div class="review">
+<div class="stars">★★★★★</div>
+<p>"A wonderful dining experience. The meals are delicious and the atmosphere is welcoming."</p>
+<small>Demonstration customer review</small>
+</div>
+<div class="review">
+<div class="stars">★★★★★</div>
+<p>"Beautiful presentation, great hospitality and a memorable experience."</p>
+<small>Demonstration customer review</small>
+</div>
+</div>
+</div>
+</section>
+
+<!-- CONTACT AND MESSAGE FORM -->
+<section class="contact-area" id="contact">
+<div class="container contact-grid">
+
+<div class="contact-copy">
+<span class="eyebrow">LET'S TALK</span>
+<h2>We'd Love To Hear From You.</h2>
+<p>Questions, reservations or special requests? Send us a message and our team will be happy to assist.</p>
+
+<div class="detail">
+<strong>Opening hours</strong><br>
+Monday – Sunday: 9 AM – 10 PM<br><br>
+<strong>Email</strong><br>
+hello@example.com<br><br>
+<strong>Location</strong><br>
+Your restaurant address goes here.
+</div>
+</div>
+
+<form class="contact-form" id="messageForm">
+<h3>Send Us A Message</h3>
+
+<label for="customerName">Your name</label>
+<input id="customerName" type="text" name="name"
+placeholder="Enter your name" required>
+
+<label for="customerEmail">Email address</label>
+<input id="customerEmail" type="email" name="email"
+placeholder="Enter your email" required>
+
+<label for="customerMessage">Your message</label>
+<textarea id="customerMessage" name="message"
+placeholder="How can we help you?" required></textarea>
+
+<button class="send-btn" type="submit">Send Message →</button>
+<p id="form-status" role="status"></p>
+</form>
+
+</div>
+</section>
+
+</main>
+
+<footer>
+<div class="container">
+<div class="logo">Royal Bites.</div>
+<p>Exceptional food. Beautiful moments.</p>
+<p>© 2026 Royal Bites. Demonstration website by Csay025.</p>
+</div>
+</footer>
+
+<a class="whatsapp" href="https://wa.me/2348000000000">
+WhatsApp Us
+</a>
+
+<script>
+const toggle = document.getElementById("menuToggle");
+const nav = document.getElementById("navigation");
+
+toggle.addEventListener("click", function(){
+  const isOpen = nav.classList.toggle("open");
+  toggle.setAttribute("aria-expanded", isOpen);
+  toggle.textContent = isOpen ? "✕" : "☰";
+});
+
+nav.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", () => {
+    nav.classList.remove("open");
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.textContent = "☰";
+  });
+});
+
+document.getElementById("messageForm").addEventListener("submit", function(event){
+  event.preventDefault();
+
+  const name = document.getElementById("customerName").value.trim();
+  const email = document.getElementById("customerEmail").value.trim();
+  const message = document.getElementById("customerMessage").value.trim();
+
+  if(!name || !email || !message){
+    document.getElementById("form-status").textContent =
+      "Please complete all fields.";
+    return;
+  }
+
+  const subject = encodeURIComponent("Message from Royal Bites website");
+  const body = encodeURIComponent(
+    "Name: " + name + "\nEmail: " + email +
+    "\n\nMessage:\n" + message
+  );
+
+  document.getElementById("form-status").textContent =
+    "Opening your email app to send the message...";
+
+  window.location.href =
+    "mailto:hello@example.com?subject=" + subject + "&body=" + body;
+});
+</script>
+
+</body>
+</html>
+
